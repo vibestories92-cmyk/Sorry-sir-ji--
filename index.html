@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle at top, #12001c, #000814);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-family:'Poppins', sans-serif;
+  color:white;
+}
+
+/* ⭐ Stars */
+.stars{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:url("https://www.transparenttextures.com/patterns/stardust.png");
+  animation:moveStars 80s linear infinite;
+  opacity:0.4;
+}
+@keyframes moveStars{
+  from{background-position:0 0;}
+  to{background-position:2000px 2000px;}
+}
+
+/* Pages */
+.page{
+  position:absolute;
+  max-width:420px;
+  padding:25px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1s ease;
+  pointer-events:none;
+  z-index:2;
+}
+.page.active{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+h1{
+  font-family:'Great Vibes', cursive;
+  font-size:30px;
+  line-height:1.6;
+  min-height:90px;
+}
+
+/* Buttons */
+.btn{
+  margin-top:25px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4d8d,#ff0066);
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.btn:hover{transform:scale(1.08);}
+
+/* 🧸 Teddy */
+.teddy{
+  width:180px;
+  margin-top:30px;
+  cursor:pointer;
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+/* 🌹 Rose */
+.rose{
+  font-size:75px;
+  margin-top:25px;
+  animation:bloom 1.5s ease forwards;
+}
+@keyframes bloom{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+/* 💖 Hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:18px;
+  animation:floatUp 6s linear infinite;
+  opacity:0.8;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0); opacity:0;}
+  30%{opacity:1;}
+  100%{transform:translateY(-110vh); opacity:0;}
+}
+
+/* 🎵 Music Button */
+.music-btn{
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.3);
+  padding:8px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<button class="music-btn" onclick="toggleMusic()">🔊 Unmute</button>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-background-11261.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1 data-text="I was wrong... And I’m truly sorry 💔"></h1>
+  <button class="btn" onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1 data-text="You deserved better... I promise to grow for you ✨"></h1>
+  <button class="btn" onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1 data-text="Please forgive me... I need you 🤍"></h1>
+  <button class="btn" onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h1 data-text="I don’t need anything fancy... Just your hug 🥺"></h1>
+  <button class="btn" onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <h1 data-text="I have something special for you 🎁"></h1>
+  <img class="teddy"
+  src="https://i.ibb.co/0jqHpnp/teddy-rose.png"
+  onclick="next()">
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page">
+  <h1 data-text="This flower will never fade... Just like my love for you 🌹"></h1>
+  <div class="rose">🌹</div>
+</div>
+
+<script>
+let pages=document.querySelectorAll(".page");
+let current=0;
+let music=document.getElementById("bgMusic");
+let musicBtn=document.querySelector(".music-btn");
+
+/* Typing Effect */
+function typeText(element){
+  let text=element.getAttribute("data-text");
+  element.innerHTML="";
+  let i=0;
+  let typing=setInterval(()=>{
+    element.innerHTML+=text.charAt(i);
+    i++;
+    if(i>=text.length) clearInterval(typing);
+  },40);
+}
+
+/* Initialize first page typing */
+typeText(pages[0].querySelector("h1"));
+
+function next(){
+  pages[current].classList.remove("active");
+  current++;
+  if(current<pages.length){
+    pages[current].classList.add("active");
+    let h1=pages[current].querySelector("h1");
+    if(h1) typeText(h1);
+  }
+}
+
+/* Hearts after page 2 */
+function createHeart(){
+  if(current>=2){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove()},6000);
+  }
+}
+setInterval(createHeart,1000);
+
+/* Music toggle */
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+    musicBtn.innerHTML="🔈 Playing";
+  }else{
+    music.pause();
+    musicBtn.innerHTML="🔊 Unmute";
+  }
+}
+</script>
+
+</body>
+</html>
